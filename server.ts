@@ -186,17 +186,18 @@ app.use((req, res, next) => {
   // Restrict sensitive device APIs to prevent hardware hijacking
   res.setHeader("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), payment=()");
 
-  // Content Security Policy (permits Google Fonts, AdMob/AdSense, Google Analytics, Vite dev mode, WebSockets)
+  // Content Security Policy (permits Google Fonts, AdMob/AdSense, Google Analytics, Tailwind CDN, Vite dev mode, WebSockets)
   res.setHeader(
     "Content-Security-Policy",
     [
       "default-src 'self' data: blob:",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://*.googlesyndication.com https://ep1.adtrafficquality.google https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google.com https://*.googlesyndication.com https://ep1.adtrafficquality.google https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com https://cdn.tailwindcss.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https: http:",
+      "media-src 'self' https: http: data: blob:",
       "connect-src 'self' ws: wss: https: http: data: blob:",
-      "frame-src 'self' https: http:",
+      "frame-src 'self' https: http: data: blob:",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -520,9 +521,9 @@ let vipInnerQualities = {
 };
 
 // Modern Gemini models cascade for high resilience
-const PRIMARY_GEMINI_MODEL = "gemini-3.8-flash";
-const SECONDARY_GEMINI_MODEL = "gemini-flash-latest";
-const LITE_GEMINI_MODEL = "gemini-3.1-flash-lite";
+const PRIMARY_GEMINI_MODEL = "gemini-4-hydrogen";
+const SECONDARY_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const LITE_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 function getGenAi(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;

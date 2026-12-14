@@ -1,5 +1,5 @@
 {
-  "lastActiveEmail": "trader.alpha@gmail.com",
+  "lastActiveEmail": "audit.user.1797262065913@gmail.com",
   "accounts": {
     "trader@gmail.com": {
       "email": "trader@gmail.com",
@@ -311,6 +311,615 @@
         "token": "lurl_sec_eyJlbWFpbCI6InRyYWRlci5hbHBoYUBnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk0MjExODUyNjczLCJleHAiOjE3OTY4MDM4NTI2NzMsIm5vbmNlIjoiMzRhM2RjNjVjMDJjMWNkNTBjYjVlMDc0In0.SWxMkapJ9wWc9swVIIiAFyZ5BrU_n9laZwohtzWnbcI",
         "hasEnteredWebsite": true
       }
+    },
+    "audit.user.1797261738652@gmail.com": {
+      "email": "audit.user.1797261738652@gmail.com",
+      "updatedAt": 1797261740511,
+      "session": {
+        "email": "audit.user.1797261738652@gmail.com",
+        "isVerified": true,
+        "isVip": true,
+        "token": "lurl_sec_eyJlbWFpbCI6ImF1ZGl0LnVzZXIuMTc5NzI2MTczODY1MkBnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk3MjYxNzQwMjkwLCJleHAiOjE3OTk4NTM3NDAyOTAsIm5vbmNlIjoiN2JiZTM5YjZhZWU2ZGQ5YWY3Zjc3NmJiIn0.vXrYIueHx5yiiKAVDQd0ZpiztbHBPtTrW-cA6uZmxKE",
+        "hasEnteredWebsite": true
+      },
+      "profile": {
+        "email": "audit.user.1797261738652@gmail.com",
+        "name": "Executive Partner",
+        "age": 26,
+        "selectedCategory": "trading",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
+        "joinDate": 1796656940405,
+        "isVip": true,
+        "role": "VIP Executive Founder",
+        "preferredTab": "codex",
+        "savedStage": "application",
+        "hasEnteredWebsite": true,
+        "lastSavedAt": 1797261740511,
+        "profession": "VIP Executive Founder"
+      },
+      "performance": {
+        "email": "audit.user.1797261738652@gmail.com",
+        "courses": {},
+        "totalMinutes": 145,
+        "totalStudyMinutes": 145,
+        "overallMastery": 28,
+        "performanceMetrics": {
+          "overallMastery": 28,
+          "studyStreakDays": 5,
+          "totalQuizzesPassed": 4,
+          "totalSimulationTrades": 12,
+          "conceptRetentionRate": 84,
+          "retentionRate": 88,
+          "disciplineScore": 92
+        },
+        "weeklyVelocity": [
+          {
+            "day": "Mon",
+            "minutes": 25,
+            "comprehension": 80
+          },
+          {
+            "day": "Tue",
+            "minutes": 35,
+            "comprehension": 85
+          },
+          {
+            "day": "Wed",
+            "minutes": 20,
+            "comprehension": 78
+          },
+          {
+            "day": "Thu",
+            "minutes": 40,
+            "comprehension": 90
+          },
+          {
+            "day": "Fri",
+            "minutes": 15,
+            "comprehension": 82
+          },
+          {
+            "day": "Sat",
+            "minutes": 50,
+            "comprehension": 92
+          },
+          {
+            "day": "Sun",
+            "minutes": 30,
+            "comprehension": 88
+          }
+        ],
+        "lastActive": 1797261740464,
+        "history": [
+          {
+            "id": "act_init_audit.user.1797261738652%40gmail.com_1",
+            "timestamp": 1797261440464,
+            "category": "auth",
+            "title": "Account Workspace Initialized",
+            "description": "Isolated permanent activity vault active for audit.user.1797261738652@gmail.com."
+          }
+        ],
+        "lastSavedAt": 1797261740511
+      },
+      "storageSnapshot": {
+        "lurl_verified_email_audit.user.1797261738652@gmail.com": "true",
+        "lurl_age_profile_done_audit.user.1797261738652@gmail.com": "true",
+        "lurl_user_profile_v5_audit.user.1797261738652@gmail.com": "{\"email\":\"audit.user.1797261738652@gmail.com\",\"name\":\"Executive Partner\",\"age\":26,\"selectedCategory\":\"trading\",\"avatarUrl\":\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80\",\"joinDate\":1796656940405,\"isVip\":true,\"role\":\"VIP Executive Founder\",\"preferredTab\":\"codex\",\"savedStage\":\"application\",\"hasEnteredWebsite\":true,\"lastSavedAt\":1797261740407,\"profession\":\"VIP Executive Founder\"}",
+        "lurl_persistent_activity_history_v1_audit.user.1797261738652@gmail.com": "[{\"id\":\"act_init_audit.user.1797261738652%40gmail.com_1\",\"timestamp\":1797261440464,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.user.1797261738652@gmail.com.\"}]",
+        "lurl_profile_setup_done_audit.user.1797261738652@gmail.com": "true"
+      }
+    },
+    "audit.diag.1797261778757@gmail.com": {
+      "email": "audit.diag.1797261778757@gmail.com",
+      "updatedAt": 1797261780607,
+      "session": {
+        "email": "audit.diag.1797261778757@gmail.com",
+        "isVerified": true,
+        "isVip": true,
+        "token": "lurl_sec_eyJlbWFpbCI6ImF1ZGl0LmRpYWcuMTc5NzI2MTc3ODc1N0BnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk3MjYxNzgwMTA2LCJleHAiOjE3OTk4NTM3ODAxMDYsIm5vbmNlIjoiZGY2MjBkNDIxYjE1NGI5ZThjNzk4MzdiIn0.cqX2mzV7HIORBejpbkhpGsyAU3ccMH2a17137xnzdEE",
+        "hasEnteredWebsite": true
+      },
+      "profile": {
+        "email": "audit.diag.1797261778757@gmail.com",
+        "name": "Executive Partner",
+        "age": 26,
+        "selectedCategory": "trading",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
+        "joinDate": 1796656980168,
+        "isVip": true,
+        "role": "VIP Executive Founder",
+        "preferredTab": "codex",
+        "savedStage": "application",
+        "hasEnteredWebsite": true,
+        "lastSavedAt": 1797261780606,
+        "profession": "VIP Executive Founder"
+      },
+      "performance": {
+        "email": "audit.diag.1797261778757@gmail.com",
+        "courses": {},
+        "totalMinutes": 145,
+        "totalStudyMinutes": 145,
+        "overallMastery": 28,
+        "performanceMetrics": {
+          "overallMastery": 28,
+          "studyStreakDays": 5,
+          "totalQuizzesPassed": 4,
+          "totalSimulationTrades": 12,
+          "conceptRetentionRate": 84,
+          "retentionRate": 88,
+          "disciplineScore": 92
+        },
+        "weeklyVelocity": [
+          {
+            "day": "Mon",
+            "minutes": 25,
+            "comprehension": 80
+          },
+          {
+            "day": "Tue",
+            "minutes": 35,
+            "comprehension": 85
+          },
+          {
+            "day": "Wed",
+            "minutes": 20,
+            "comprehension": 78
+          },
+          {
+            "day": "Thu",
+            "minutes": 40,
+            "comprehension": 90
+          },
+          {
+            "day": "Fri",
+            "minutes": 15,
+            "comprehension": 82
+          },
+          {
+            "day": "Sat",
+            "minutes": 50,
+            "comprehension": 92
+          },
+          {
+            "day": "Sun",
+            "minutes": 30,
+            "comprehension": 88
+          }
+        ],
+        "lastActive": 1797261780345,
+        "history": [
+          {
+            "id": "act_init_audit.diag.1797261778757%40gmail.com_1",
+            "timestamp": 1797261480345,
+            "category": "auth",
+            "title": "Account Workspace Initialized",
+            "description": "Isolated permanent activity vault active for audit.diag.1797261778757@gmail.com."
+          }
+        ],
+        "lastSavedAt": 1797261780607
+      },
+      "storageSnapshot": {
+        "lurl_verified_email_audit.diag.1797261778757@gmail.com": "true",
+        "lurl_age_profile_done_audit.diag.1797261778757@gmail.com": "true",
+        "lurl_profile_setup_done_audit.diag.1797261778757@gmail.com": "true",
+        "lurl_user_profile_v5_audit.diag.1797261778757@gmail.com": "{\"email\":\"audit.diag.1797261778757@gmail.com\",\"name\":\"Executive Partner\",\"age\":26,\"selectedCategory\":\"trading\",\"avatarUrl\":\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80\",\"joinDate\":1796656980168,\"isVip\":true,\"role\":\"VIP Executive Founder\",\"preferredTab\":\"codex\",\"savedStage\":\"application\",\"hasEnteredWebsite\":true,\"lastSavedAt\":1797261780170,\"profession\":\"VIP Executive Founder\"}",
+        "lurl_persistent_activity_history_v1_audit.diag.1797261778757@gmail.com": "[{\"id\":\"act_init_audit.diag.1797261778757%40gmail.com_1\",\"timestamp\":1797261480345,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.diag.1797261778757@gmail.com.\"}]"
+      }
+    },
+    "audit.user.1797261847849@gmail.com": {
+      "email": "audit.user.1797261847849@gmail.com",
+      "updatedAt": 1797261862609,
+      "session": {
+        "email": "audit.user.1797261847849@gmail.com",
+        "isVerified": true,
+        "isVip": true,
+        "token": "lurl_sec_eyJlbWFpbCI6ImF1ZGl0LnVzZXIuMTc5NzI2MTg0Nzg0OUBnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk3MjYxODQ5NDU4LCJleHAiOjE3OTk4NTM4NDk0NTgsIm5vbmNlIjoiNzU1MjQyZTBhZThmNjcwZTUzNWI0YmMxIn0.XEIVE3MDxe1sEMb-yfh6gvIXyYbasoxYaS0IJs3wnG0",
+        "hasEnteredWebsite": true
+      },
+      "profile": {
+        "email": "audit.user.1797261847849@gmail.com",
+        "name": "Executive Partner",
+        "age": 26,
+        "selectedCategory": "trading",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
+        "joinDate": 1796657049527,
+        "isVip": true,
+        "role": "VIP Executive Founder",
+        "preferredTab": "ai-chat",
+        "savedStage": "application",
+        "hasEnteredWebsite": true,
+        "lastSavedAt": 1797261862609,
+        "profession": "VIP Executive Founder"
+      },
+      "performance": {
+        "email": "audit.user.1797261847849@gmail.com",
+        "courses": {},
+        "totalMinutes": 145,
+        "totalStudyMinutes": 145,
+        "overallMastery": 28,
+        "performanceMetrics": {
+          "overallMastery": 28,
+          "studyStreakDays": 5,
+          "totalQuizzesPassed": 4,
+          "totalSimulationTrades": 12,
+          "conceptRetentionRate": 84,
+          "retentionRate": 88,
+          "disciplineScore": 92
+        },
+        "weeklyVelocity": [
+          {
+            "day": "Mon",
+            "minutes": 25,
+            "comprehension": 80
+          },
+          {
+            "day": "Tue",
+            "minutes": 35,
+            "comprehension": 85
+          },
+          {
+            "day": "Wed",
+            "minutes": 20,
+            "comprehension": 78
+          },
+          {
+            "day": "Thu",
+            "minutes": 40,
+            "comprehension": 90
+          },
+          {
+            "day": "Fri",
+            "minutes": 15,
+            "comprehension": 82
+          },
+          {
+            "day": "Sat",
+            "minutes": 50,
+            "comprehension": 92
+          },
+          {
+            "day": "Sun",
+            "minutes": 30,
+            "comprehension": 88
+          }
+        ],
+        "lastActive": 1797261862233,
+        "history": [
+          {
+            "id": "act_1797261862206_xj9kp",
+            "timestamp": 1797261862206,
+            "category": "trading",
+            "type": "trading",
+            "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+            "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+            "metadata": {
+              "modelUsed": "Gemini 3.8 Flash Core"
+            }
+          },
+          {
+            "id": "act_1797261862205_no9e9",
+            "timestamp": 1797261862205,
+            "category": "ai_query",
+            "type": "ai_query",
+            "title": "AI Question: What is 1% risk per trade?",
+            "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+            "metadata": {
+              "0": "audit.user.1797261847849@gmail.com",
+              "category": "trading"
+            }
+          },
+          {
+            "id": "act_init_audit.user.1797261847849%40gmail.com_1",
+            "timestamp": 1797261549581,
+            "category": "auth",
+            "title": "Account Workspace Initialized",
+            "description": "Isolated permanent activity vault active for audit.user.1797261847849@gmail.com."
+          }
+        ],
+        "lastSavedAt": 1797261862609
+      },
+      "storageSnapshot": {
+        "lurl_persistent_activity_history_v1_audit.user.1797261847849@gmail.com": "[{\"id\":\"act_1797261862206_xj9kp\",\"timestamp\":1797261862206,\"category\":\"trading\",\"type\":\"trading\",\"title\":\"AI Chatbot (TRADING): \\\"What is 1% risk per trade?\\\"\",\"description\":\"Clarified via Gemini 3.8 Flash Core & saved to account vault.\",\"metadata\":{\"modelUsed\":\"Gemini 3.8 Flash Core\"}},{\"id\":\"act_1797261862205_no9e9\",\"timestamp\":1797261862205,\"category\":\"ai_query\",\"type\":\"ai_query\",\"title\":\"AI Question: What is 1% risk per trade?\",\"description\":\"### (1) Direct Answer & Executive Thesis\\nIn quantitative trading and capital compounding, sustainabl\",\"metadata\":{\"0\":\"audit.user.1797261847849@gmail.com\",\"category\":\"trading\"}},{\"id\":\"act_init_audit.user.1797261847849%40gmail.com_1\",\"timestamp\":1797261549581,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.user.1797261847849@gmail.com.\"}]",
+        "lurl_user_profile_v5_audit.user.1797261847849@gmail.com": "{\"email\":\"audit.user.1797261847849@gmail.com\",\"name\":\"Executive Partner\",\"age\":26,\"selectedCategory\":\"trading\",\"avatarUrl\":\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80\",\"joinDate\":1796657049527,\"isVip\":true,\"role\":\"VIP Executive Founder\",\"preferredTab\":\"ai-chat\",\"savedStage\":\"application\",\"hasEnteredWebsite\":true,\"lastSavedAt\":1797261860971,\"profession\":\"VIP Executive Founder\"}",
+        "lurl_profile_setup_done_audit.user.1797261847849@gmail.com": "true",
+        "lurl_age_profile_done_audit.user.1797261847849@gmail.com": "true",
+        "lurl_verified_email_audit.user.1797261847849@gmail.com": "true",
+        "lurl_last_synced_at_audit.user.1797261847849@gmail.com": "1797261862213",
+        "lurl_ai_chat_messages_trading_audit.user.1797261847849@gmail.com": "[{\"id\":\"welcome-1797261856116\",\"role\":\"assistant\",\"content\":\"Welcome to the **LURL Real-Time Google Gemini AI Advisor** for **TRADING**.\\nEvery response is generated live on the server using the official `@google/genai` SDK and Google Search grounding — **100% real, with zero simulated or canned responses**.\\n\\n🎙️ **Voice Chat Activated**: Click the **Microphone** icon to speak your question aloud or enable **Voice ON** to hear responses spoken aloud.\\n🌐 **Live Grounded Intelligence**: Ask any question about trading, quantitative formulas, market structure, coding, or strategy.\",\"timestamp\":1797261856116,\"category\":\"trading\",\"modelUsed\":\"gemini-4-hydrogen\",\"suggestedPrompts\":[\"How do I identify institutional liquidity sweeps before London open?\",\"Calculate Kelly criterion position sizing for a 45% win rate and 1:3 R:R\"]},{\"id\":\"user-1797261861635\",\"role\":\"user\",\"content\":\"What is 1% risk per trade?\",\"timestamp\":1797261861637,\"category\":\"trading\"}]",
+        "lurl_btc_demo_drawings_v1_audit.user.1797261847849@gmail.com": "[{\"id\":\"init-support\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":61500},\"color\":\"#10b981\",\"text\":\"Support (Daily FVG / Demand) $61,500\"},{\"id\":\"init-resistance\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":65200},\"color\":\"#ef4444\",\"text\":\"Resistance (Liquidity Sweep Pool) $65,200\"}]",
+        "lurl_btc_chart_config_audit.user.1797261847849@gmail.com": "{\"chartStyle\":\"candles\",\"showEma20\":true,\"showEma50\":true,\"showEma200\":false,\"showBollinger\":false,\"showRsi\":true,\"showMacd\":false,\"showVwap\":false,\"showVolume\":true,\"timeframe\":\"15m\",\"bottomTab\":\"history\"}",
+        "lurl_btc_demo_timeframe_audit.user.1797261847849@gmail.com": "15m",
+        "lurl_btc_demo_account_v1_audit.user.1797261847849@gmail.com": "{\"initialBalance\":10000,\"balance\":10000,\"equity\":10000,\"realizedPnl\":0,\"winCount\":0,\"lossCount\":0,\"totalVolumeUsd\":0}",
+        "lurl_btc_demo_bottom_tab_audit.user.1797261847849@gmail.com": "history",
+        "lurl_btc_demo_ai_chat_audit.user.1797261847849@gmail.com": "[{\"role\":\"ai\",\"text\":\"Institutional AI Trading Co-Pilot active. I am actively monitoring your real-time BTC/USDT chart and all your saved account activities. Click any prompt below or ask any question to analyze current market structure, calculate entry and stop-loss levels, detect liquidity sweeps, or configure 1:3 R:R setups.\",\"timestamp\":\"Online\"}]",
+        "lurl_btc_demo_positions_v1_audit.user.1797261847849@gmail.com": "[]"
+      },
+      "activityHistory": [
+        {
+          "id": "act_chat_1797261861861",
+          "timestamp": 1797261861861,
+          "category": "trading",
+          "title": "AI Chatbot Query (TRADING)",
+          "description": "Asked: \"What is 1% risk per trade?\" — Clarified via Gemini 3.8 Flash Core."
+        }
+      ]
+    },
+    "audit.user.1797261961139@gmail.com": {
+      "email": "audit.user.1797261961139@gmail.com",
+      "updatedAt": 1797261976003,
+      "session": {
+        "email": "audit.user.1797261961139@gmail.com",
+        "isVerified": true,
+        "isVip": true,
+        "token": "lurl_sec_eyJlbWFpbCI6ImF1ZGl0LnVzZXIuMTc5NzI2MTk2MTEzOUBnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk3MjYxOTYyODczLCJleHAiOjE3OTk4NTM5NjI4NzMsIm5vbmNlIjoiMDgxN2Y0YzlhM2U5OTQ4NWMxMDg5NWQ1In0.2XIKq0680WzeqqYymQwQ5bYqPldvWsJCbC3_DEs0RK8",
+        "hasEnteredWebsite": true
+      },
+      "profile": {
+        "email": "audit.user.1797261961139@gmail.com",
+        "name": "Executive Partner",
+        "age": 26,
+        "selectedCategory": "trading",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
+        "joinDate": 1796657162987,
+        "isVip": true,
+        "role": "VIP Executive Founder",
+        "preferredTab": "ai-chat",
+        "savedStage": "application",
+        "hasEnteredWebsite": true,
+        "lastSavedAt": 1797261975984,
+        "profession": "VIP Executive Founder"
+      },
+      "performance": {
+        "email": "audit.user.1797261961139@gmail.com",
+        "courses": {},
+        "totalMinutes": 145,
+        "totalStudyMinutes": 145,
+        "overallMastery": 28,
+        "performanceMetrics": {
+          "overallMastery": 28,
+          "studyStreakDays": 5,
+          "totalQuizzesPassed": 4,
+          "totalSimulationTrades": 12,
+          "conceptRetentionRate": 84,
+          "retentionRate": 88,
+          "disciplineScore": 92
+        },
+        "weeklyVelocity": [
+          {
+            "day": "Mon",
+            "minutes": 25,
+            "comprehension": 80
+          },
+          {
+            "day": "Tue",
+            "minutes": 35,
+            "comprehension": 85
+          },
+          {
+            "day": "Wed",
+            "minutes": 20,
+            "comprehension": 78
+          },
+          {
+            "day": "Thu",
+            "minutes": 40,
+            "comprehension": 90
+          },
+          {
+            "day": "Fri",
+            "minutes": 15,
+            "comprehension": 82
+          },
+          {
+            "day": "Sat",
+            "minutes": 50,
+            "comprehension": 92
+          },
+          {
+            "day": "Sun",
+            "minutes": 30,
+            "comprehension": 88
+          }
+        ],
+        "lastActive": 1797261975649,
+        "history": [
+          {
+            "id": "act_1797261975611_i1k08",
+            "timestamp": 1797261975611,
+            "category": "trading",
+            "type": "trading",
+            "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+            "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+            "metadata": {
+              "modelUsed": "Gemini 3.8 Flash Core"
+            }
+          },
+          {
+            "id": "act_1797261975609_txcj8",
+            "timestamp": 1797261975609,
+            "category": "ai_query",
+            "type": "ai_query",
+            "title": "AI Question: What is 1% risk per trade?",
+            "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+            "metadata": {
+              "0": "audit.user.1797261961139@gmail.com",
+              "category": "trading"
+            }
+          },
+          {
+            "id": "act_init_audit.user.1797261961139%40gmail.com_1",
+            "timestamp": 1797261663111,
+            "category": "auth",
+            "title": "Account Workspace Initialized",
+            "description": "Isolated permanent activity vault active for audit.user.1797261961139@gmail.com."
+          }
+        ],
+        "lastSavedAt": 1797261976003
+      },
+      "storageSnapshot": {
+        "lurl_verified_email_audit.user.1797261961139@gmail.com": "true",
+        "lurl_age_profile_done_audit.user.1797261961139@gmail.com": "true",
+        "lurl_user_profile_v5_audit.user.1797261961139@gmail.com": "{\"email\":\"audit.user.1797261961139@gmail.com\",\"name\":\"Executive Partner\",\"age\":26,\"selectedCategory\":\"trading\",\"avatarUrl\":\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80\",\"joinDate\":1796657162987,\"isVip\":true,\"role\":\"VIP Executive Founder\",\"preferredTab\":\"ai-chat\",\"savedStage\":\"application\",\"hasEnteredWebsite\":true,\"lastSavedAt\":1797261974434,\"profession\":\"VIP Executive Founder\"}",
+        "lurl_profile_setup_done_audit.user.1797261961139@gmail.com": "true",
+        "lurl_persistent_activity_history_v1_audit.user.1797261961139@gmail.com": "[{\"id\":\"act_1797261975611_i1k08\",\"timestamp\":1797261975611,\"category\":\"trading\",\"type\":\"trading\",\"title\":\"AI Chatbot (TRADING): \\\"What is 1% risk per trade?\\\"\",\"description\":\"Clarified via Gemini 3.8 Flash Core & saved to account vault.\",\"metadata\":{\"modelUsed\":\"Gemini 3.8 Flash Core\"}},{\"id\":\"act_1797261975609_txcj8\",\"timestamp\":1797261975609,\"category\":\"ai_query\",\"type\":\"ai_query\",\"title\":\"AI Question: What is 1% risk per trade?\",\"description\":\"### (1) Direct Answer & Executive Thesis\\nIn quantitative trading and capital compounding, sustainabl\",\"metadata\":{\"0\":\"audit.user.1797261961139@gmail.com\",\"category\":\"trading\"}},{\"id\":\"act_init_audit.user.1797261961139%40gmail.com_1\",\"timestamp\":1797261663111,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.user.1797261961139@gmail.com.\"}]",
+        "lurl_last_synced_at_audit.user.1797261961139@gmail.com": "1797261975616",
+        "lurl_ai_chat_messages_trading_audit.user.1797261961139@gmail.com": "[{\"id\":\"welcome-1797261969437\",\"role\":\"assistant\",\"content\":\"Welcome to the **LURL Real-Time Google Gemini AI Advisor** for **TRADING**.\\nEvery response is generated live on the server using the official `@google/genai` SDK and Google Search grounding — **100% real, with zero simulated or canned responses**.\\n\\n🎙️ **Voice Chat Activated**: Click the **Microphone** icon to speak your question aloud or enable **Voice ON** to hear responses spoken aloud.\\n🌐 **Live Grounded Intelligence**: Ask any question about trading, quantitative formulas, market structure, coding, or strategy.\",\"timestamp\":1797261969437,\"category\":\"trading\",\"modelUsed\":\"gemini-4-hydrogen\",\"suggestedPrompts\":[\"How do I identify institutional liquidity sweeps before London open?\",\"Calculate Kelly criterion position sizing for a 45% win rate and 1:3 R:R\"]},{\"id\":\"user-1797261975215\",\"role\":\"user\",\"content\":\"What is 1% risk per trade?\",\"timestamp\":1797261975216,\"category\":\"trading\"}]",
+        "lurl_btc_demo_timeframe_audit.user.1797261961139@gmail.com": "15m",
+        "lurl_btc_demo_account_v1_audit.user.1797261961139@gmail.com": "{\"initialBalance\":10000,\"balance\":10000,\"equity\":10000,\"realizedPnl\":0,\"winCount\":0,\"lossCount\":0,\"totalVolumeUsd\":0}",
+        "lurl_btc_demo_drawings_v1_audit.user.1797261961139@gmail.com": "[{\"id\":\"init-support\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":61500},\"color\":\"#10b981\",\"text\":\"Support (Daily FVG / Demand) $61,500\"},{\"id\":\"init-resistance\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":65200},\"color\":\"#ef4444\",\"text\":\"Resistance (Liquidity Sweep Pool) $65,200\"}]",
+        "lurl_btc_chart_config_audit.user.1797261961139@gmail.com": "{\"chartStyle\":\"candles\",\"showEma20\":true,\"showEma50\":true,\"showEma200\":false,\"showBollinger\":false,\"showRsi\":true,\"showMacd\":false,\"showVwap\":false,\"showVolume\":true,\"timeframe\":\"15m\",\"bottomTab\":\"history\"}",
+        "lurl_btc_demo_bottom_tab_audit.user.1797261961139@gmail.com": "history",
+        "lurl_btc_demo_ai_chat_audit.user.1797261961139@gmail.com": "[{\"role\":\"ai\",\"text\":\"Institutional AI Trading Co-Pilot active. I am actively monitoring your real-time BTC/USDT chart and all your saved account activities. Click any prompt below or ask any question to analyze current market structure, calculate entry and stop-loss levels, detect liquidity sweeps, or configure 1:3 R:R setups.\",\"timestamp\":\"Online\"}]",
+        "lurl_btc_demo_positions_v1_audit.user.1797261961139@gmail.com": "[]"
+      },
+      "activityHistory": [
+        {
+          "id": "act_chat_1797261975480",
+          "timestamp": 1797261975480,
+          "category": "trading",
+          "title": "AI Chatbot Query (TRADING)",
+          "description": "Asked: \"What is 1% risk per trade?\" — Clarified via Gemini 3.8 Flash Core."
+        }
+      ]
+    },
+    "audit.user.1797262065913@gmail.com": {
+      "email": "audit.user.1797262065913@gmail.com",
+      "updatedAt": 1797262082339,
+      "session": {
+        "email": "audit.user.1797262065913@gmail.com",
+        "isVerified": true,
+        "isVip": true,
+        "token": "lurl_sec_eyJlbWFpbCI6ImF1ZGl0LnVzZXIuMTc5NzI2MjA2NTkxM0BnbWFpbC5jb20iLCJpc1ZpcCI6dHJ1ZSwiaWF0IjoxNzk3MjYyMDY3NTA2LCJleHAiOjE3OTk4NTQwNjc1MDYsIm5vbmNlIjoiZjU5MTg2MDJkZjFiN2Q3MDkwNmRkNGQ1In0.sn07drtzqOI7nR_Mx6gTkD_jnXMXI0-9sJJsE9-YNI4",
+        "hasEnteredWebsite": true
+      },
+      "profile": {
+        "email": "audit.user.1797262065913@gmail.com",
+        "name": "Executive Partner",
+        "age": 26,
+        "selectedCategory": "trading",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
+        "joinDate": 1796657267634,
+        "isVip": true,
+        "role": "VIP Executive Founder",
+        "preferredTab": "ai-chat",
+        "savedStage": "application",
+        "hasEnteredWebsite": true,
+        "lastSavedAt": 1797262082339,
+        "profession": "VIP Executive Founder"
+      },
+      "performance": {
+        "email": "audit.user.1797262065913@gmail.com",
+        "courses": {},
+        "totalMinutes": 145,
+        "totalStudyMinutes": 145,
+        "overallMastery": 28,
+        "performanceMetrics": {
+          "overallMastery": 28,
+          "studyStreakDays": 5,
+          "totalQuizzesPassed": 4,
+          "totalSimulationTrades": 12,
+          "conceptRetentionRate": 84,
+          "retentionRate": 88,
+          "disciplineScore": 92
+        },
+        "weeklyVelocity": [
+          {
+            "day": "Mon",
+            "minutes": 25,
+            "comprehension": 80
+          },
+          {
+            "day": "Tue",
+            "minutes": 35,
+            "comprehension": 85
+          },
+          {
+            "day": "Wed",
+            "minutes": 20,
+            "comprehension": 78
+          },
+          {
+            "day": "Thu",
+            "minutes": 40,
+            "comprehension": 90
+          },
+          {
+            "day": "Fri",
+            "minutes": 15,
+            "comprehension": 82
+          },
+          {
+            "day": "Sat",
+            "minutes": 50,
+            "comprehension": 92
+          },
+          {
+            "day": "Sun",
+            "minutes": 30,
+            "comprehension": 88
+          }
+        ],
+        "lastActive": 1797262067729,
+        "history": [
+          {
+            "id": "act_1797262081932_v52yy",
+            "timestamp": 1797262081932,
+            "category": "trading",
+            "type": "trading",
+            "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+            "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+            "metadata": {
+              "modelUsed": "Gemini 3.8 Flash Core"
+            }
+          },
+          {
+            "id": "act_1797262081929_dyaqs",
+            "timestamp": 1797262081929,
+            "category": "ai_query",
+            "type": "ai_query",
+            "title": "AI Question: What is 1% risk per trade?",
+            "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+            "metadata": {
+              "0": "audit.user.1797262065913@gmail.com",
+              "category": "trading"
+            }
+          },
+          {
+            "id": "act_init_audit.user.1797262065913%40gmail.com_1",
+            "timestamp": 1797261767730,
+            "category": "auth",
+            "title": "Account Workspace Initialized",
+            "description": "Isolated permanent activity vault active for audit.user.1797262065913@gmail.com."
+          }
+        ],
+        "lastSavedAt": 1797262082339
+      },
+      "storageSnapshot": {
+        "lurl_profile_setup_done_audit.user.1797262065913@gmail.com": "true",
+        "lurl_user_profile_v5_audit.user.1797262065913@gmail.com": "{\"email\":\"audit.user.1797262065913@gmail.com\",\"name\":\"Executive Partner\",\"age\":26,\"selectedCategory\":\"trading\",\"avatarUrl\":\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80\",\"joinDate\":1796657267634,\"isVip\":true,\"role\":\"VIP Executive Founder\",\"preferredTab\":\"ai-chat\",\"savedStage\":\"application\",\"hasEnteredWebsite\":true,\"lastSavedAt\":1797262080863,\"profession\":\"VIP Executive Founder\"}",
+        "lurl_verified_email_audit.user.1797262065913@gmail.com": "true",
+        "lurl_age_profile_done_audit.user.1797262065913@gmail.com": "true",
+        "lurl_persistent_activity_history_v1_audit.user.1797262065913@gmail.com": "[{\"id\":\"act_1797262081932_v52yy\",\"timestamp\":1797262081932,\"category\":\"trading\",\"type\":\"trading\",\"title\":\"AI Chatbot (TRADING): \\\"What is 1% risk per trade?\\\"\",\"description\":\"Clarified via Gemini 3.8 Flash Core & saved to account vault.\",\"metadata\":{\"modelUsed\":\"Gemini 3.8 Flash Core\"}},{\"id\":\"act_1797262081929_dyaqs\",\"timestamp\":1797262081929,\"category\":\"ai_query\",\"type\":\"ai_query\",\"title\":\"AI Question: What is 1% risk per trade?\",\"description\":\"### (1) Direct Answer & Executive Thesis\\nIn quantitative trading and capital compounding, sustainabl\",\"metadata\":{\"0\":\"audit.user.1797262065913@gmail.com\",\"category\":\"trading\"}},{\"id\":\"act_init_audit.user.1797262065913%40gmail.com_1\",\"timestamp\":1797261767730,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.user.1797262065913@gmail.com.\"}]",
+        "lurl_user_performance_v5_audit.user.1797262065913@gmail.com": "{\"email\":\"audit.user.1797262065913@gmail.com\",\"courses\":{},\"totalMinutes\":145,\"totalStudyMinutes\":145,\"overallMastery\":28,\"performanceMetrics\":{\"overallMastery\":28,\"studyStreakDays\":5,\"totalQuizzesPassed\":4,\"totalSimulationTrades\":12,\"conceptRetentionRate\":84,\"retentionRate\":88,\"disciplineScore\":92},\"weeklyVelocity\":[{\"day\":\"Mon\",\"minutes\":25,\"comprehension\":80},{\"day\":\"Tue\",\"minutes\":35,\"comprehension\":85},{\"day\":\"Wed\",\"minutes\":20,\"comprehension\":78},{\"day\":\"Thu\",\"minutes\":40,\"comprehension\":90},{\"day\":\"Fri\",\"minutes\":15,\"comprehension\":82},{\"day\":\"Sat\",\"minutes\":50,\"comprehension\":92},{\"day\":\"Sun\",\"minutes\":30,\"comprehension\":88}],\"lastActive\":1797262067729,\"history\":[{\"id\":\"act_init_audit.user.1797262065913%40gmail.com_1\",\"timestamp\":1797261767730,\"category\":\"auth\",\"title\":\"Account Workspace Initialized\",\"description\":\"Isolated permanent activity vault active for audit.user.1797262065913@gmail.com.\"}],\"lastSavedAt\":1797262067741}",
+        "lurl_last_synced_at_audit.user.1797262065913@gmail.com": "1797262081942",
+        "lurl_ai_chat_messages_trading_audit.user.1797262065913@gmail.com": "[{\"id\":\"welcome-1797262075156\",\"role\":\"assistant\",\"content\":\"Welcome to the **LURL Real-Time Google Gemini AI Advisor** for **TRADING**.\\nEvery response is generated live on the server using the official `@google/genai` SDK and Google Search grounding — **100% real, with zero simulated or canned responses**.\\n\\n🎙️ **Voice Chat Activated**: Click the **Microphone** icon to speak your question aloud or enable **Voice ON** to hear responses spoken aloud.\\n🌐 **Live Grounded Intelligence**: Ask any question about trading, quantitative formulas, market structure, coding, or strategy.\",\"timestamp\":1797262075156,\"category\":\"trading\",\"modelUsed\":\"gemini-4-hydrogen\",\"suggestedPrompts\":[\"How do I identify institutional liquidity sweeps before London open?\",\"Calculate Kelly criterion position sizing for a 45% win rate and 1:3 R:R\"]},{\"id\":\"user-1797262081445\",\"role\":\"user\",\"content\":\"What is 1% risk per trade?\",\"timestamp\":1797262081447,\"category\":\"trading\"}]",
+        "lurl_btc_demo_ai_chat_audit.user.1797262065913@gmail.com": "[{\"role\":\"ai\",\"text\":\"Institutional AI Trading Co-Pilot active. I am actively monitoring your real-time BTC/USDT chart and all your saved account activities. Click any prompt below or ask any question to analyze current market structure, calculate entry and stop-loss levels, detect liquidity sweeps, or configure 1:3 R:R setups.\",\"timestamp\":\"Online\"}]",
+        "lurl_btc_demo_drawings_v1_audit.user.1797262065913@gmail.com": "[{\"id\":\"init-support\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":61500},\"color\":\"#10b981\",\"text\":\"Support (Daily FVG / Demand) $61,500\"},{\"id\":\"init-resistance\",\"type\":\"horizontal\",\"p1\":{\"candleIndex\":8,\"price\":65200},\"color\":\"#ef4444\",\"text\":\"Resistance (Liquidity Sweep Pool) $65,200\"}]",
+        "lurl_btc_chart_config_audit.user.1797262065913@gmail.com": "{\"chartStyle\":\"candles\",\"showEma20\":true,\"showEma50\":true,\"showEma200\":false,\"showBollinger\":false,\"showRsi\":true,\"showMacd\":false,\"showVwap\":false,\"showVolume\":true,\"timeframe\":\"15m\",\"bottomTab\":\"history\"}",
+        "lurl_btc_demo_bottom_tab_audit.user.1797262065913@gmail.com": "history",
+        "lurl_btc_demo_account_v1_audit.user.1797262065913@gmail.com": "{\"initialBalance\":10000,\"balance\":10000,\"equity\":10000,\"realizedPnl\":0,\"winCount\":0,\"lossCount\":0,\"totalVolumeUsd\":0}",
+        "lurl_btc_demo_timeframe_audit.user.1797262065913@gmail.com": "15m",
+        "lurl_btc_demo_positions_v1_audit.user.1797262065913@gmail.com": "[]"
+      },
+      "activityHistory": [
+        {
+          "id": "act_chat_1797262081754",
+          "timestamp": 1797262081754,
+          "category": "trading",
+          "title": "AI Chatbot Query (TRADING)",
+          "description": "Asked: \"What is 1% risk per trade?\" — Clarified via Gemini 3.8 Flash Core."
+        }
+      ]
     }
   }
 }

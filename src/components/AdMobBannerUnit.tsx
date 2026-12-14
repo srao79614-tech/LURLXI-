@@ -107,24 +107,16 @@ export const AdMobAppOpenAdModal: React.FC = () => {
   };
 
   useEffect(() => {
-    // Show App Open Ad once per app launch session when the app opens
-    const hasShownThisLaunch = sessionStorage.getItem('lurl_admob_app_open_shown_v1');
-    let openTimer: any = null;
-    if (!hasShownThisLaunch) {
-      sessionStorage.setItem('lurl_admob_app_open_shown_v1', 'true');
-      openTimer = setTimeout(() => {
-        openAppAd();
-      }, 650);
-    }
+    // Trigger native AdMob App Open bridge silently if running in Capacitor/Android shell
+    triggerNativeAppOpenAd();
 
-    // Listen for manual trigger or app resume event
+    // Listen for manual trigger or app resume event inside workspace
     const handleManualTrigger = () => {
       openAppAd();
     };
 
     window.addEventListener('lurl-trigger-app-open-ad', handleManualTrigger);
     return () => {
-      if (openTimer) clearTimeout(openTimer);
       window.removeEventListener('lurl-trigger-app-open-ad', handleManualTrigger);
     };
   }, []);

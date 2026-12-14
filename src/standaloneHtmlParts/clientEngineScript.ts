@@ -32,6 +32,19 @@ export function getClientEngineScript(): string {
     let bgmGain = null;
     let isBgmPlaying = false;
 
+    // Safe Storage Wrapper (Eliminates SecurityError in Sandboxed Iframes)
+    const safeStorage = {
+      getItem(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      },
+      setItem(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      },
+      removeItem(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
     // User State
     const AUTH_KEY = 'lurl_standalone_user_session';
     let currentUser = {
@@ -42,7 +55,7 @@ export function getClientEngineScript(): string {
 
     // Load Saved Session
     try {
-      const saved = localStorage.getItem(AUTH_KEY);
+      const saved = safeStorage.getItem(AUTH_KEY);
       if (saved) {
         currentUser = { ...currentUser, ...JSON.parse(saved) };
       }
@@ -50,14 +63,26 @@ export function getClientEngineScript(): string {
 
     // Initialize on Load
     window.addEventListener('DOMContentLoaded', () => {
-      initUserDisplay();
-      initCandleData();
-      startPriceTicker();
-      updateOrderbook();
-      updateCodexDiscipline(activeCategory);
-      renderThoughts();
-      updatePerformanceStats();
-      toggleSlidebar(false);
+      try {
+        initUserDisplay();
+        initCandleData();
+        startPriceTicker();
+        updateOrderbook();
+        updateCodexDiscipline(activeCategory);
+        renderThoughts();
+        updatePerformanceStats();
+        toggleSlidebar(false);
+
+        // If returning user already completed onboarding, resume workspace
+        const savedDomain = safeStorage.getItem('lurl_standalone_domain');
+        const isVerified = safeStorage.getItem('lurl_standalone_verified') === 'true';
+        if (savedDomain && isVerified) {
+          activeCategory = savedDomain;
+          completeSelectionProcess(savedDomain, false);
+        }
+      } catch (err) {
+        console.warn('Initialization notice:', err);
+      }
     });
 
     // Sound FX Generator (Pure Web Audio)
@@ -132,25 +157,131 @@ export function getClientEngineScript(): string {
       if (modalBtn) modalBtn.innerText = playing ? 'ON' : 'OFF';
     }
 
-    // ==================== STAGE & TAB NAVIGATION ====================
-    function completeSelectionProcess(domain) {
-      playTone(587.33, 'sine', 0.2); // D5 chime
+    // ==================== ONBOARDING & STAGE NAVIGATION ====================
+    let currentOtp = '102938';
+
+    function enterStep1() {
+      playTone(523.25, 'sine', 0.1);
+      const hero = document.getElementById('hero-stage');
+      const verif = document.getElementById('verification-stage');
+      const select = document.getElementById('selection-stage');
+      const app = document.getElementById('application-stage');
+
+      if (hero) hero.classList.add('hidden');
+      if (select) select.classList.add('hidden');
+      if (app) app.classList.add('hidden');
+      if (verif) verif.classList.remove('hidden');
+
+      const emailInput = document.getElementById('onboard-email-input');
+      if (emailInput && currentUser.email) {
+        emailInput.value = currentUser.email;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendOtpCode() {
+      playTone(659.25, 'sine', 0.12);
+      const email = document.getElementById('onboard-email-input')?.value.trim() || 'executive@lurl.vip';
+      currentUser.email = email;
+      currentUser.isVip = isPrivilegedEmail(email);
+      safeStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+      initUserDisplay();
+
+      currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+      const otpDisplay = document.getElementById('active-otp-display');
+      if (otpDisplay) otpDisplay.innerText = currentOtp;
+
+      const alertBox = document.getElementById('otp-alert-box');
+      if (alertBox) {
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('animate-pulse');
+        setTimeout(() => alertBox.classList.remove('animate-pulse'), 1200);
+      }
+    }
+
+    function fillOtpCode() {
+      playTone(440, 'sine', 0.08);
+      const otpInput = document.getElementById('onboard-otp-input');
+      if (otpInput) otpInput.value = currentOtp;
+    }
+
+    function verifyOtpAndProceed() {
+      const email = document.getElementById('onboard-email-input')?.value.trim() || 'executive@lurl.vip';
+      currentUser.email = email;
+      currentUser.isVip = isPrivilegedEmail(email);
+      safeStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
+      safeStorage.setItem('lurl_standalone_verified', 'true');
+      initUserDisplay();
+
+      playTone(880, 'sine', 0.2);
+      proceedToTrackSelectionDirect();
+    }
+
+    function proceedToTrackSelectionDirect() {
+      const hero = document.getElementById('hero-stage');
+      const verif = document.getElementById('verification-stage');
+      const select = document.getElementById('selection-stage');
+      const app = document.getElementById('application-stage');
+
+      if (hero) hero.classList.add('hidden');
+      if (verif) verif.classList.add('hidden');
+      if (app) app.classList.add('hidden');
+      if (select) select.classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToWelcome() {
+      playTone(392.00, 'sine', 0.1);
+      const hero = document.getElementById('hero-stage');
+      const verif = document.getElementById('verification-stage');
+      const select = document.getElementById('selection-stage');
+      const app = document.getElementById('application-stage');
+
+      if (verif) verif.classList.add('hidden');
+      if (select) select.classList.add('hidden');
+      if (app) app.classList.add('hidden');
+      if (hero) hero.classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function completeSelectionProcess(domain, shouldPlaySound = true) {
+      if (shouldPlaySound) playTone(587.33, 'sine', 0.2);
       hasSelectedDomain = true;
       activeCategory = domain;
+      safeStorage.setItem('lurl_standalone_domain', domain);
+      safeStorage.setItem('lurl_standalone_verified', 'true');
 
-      document.getElementById('selection-stage').classList.add('hidden');
-      document.getElementById('application-stage').classList.remove('hidden');
+      const hero = document.getElementById('hero-stage');
+      const verif = document.getElementById('verification-stage');
+      const select = document.getElementById('selection-stage');
+      const app = document.getElementById('application-stage');
+
+      if (hero) hero.classList.add('hidden');
+      if (verif) verif.classList.add('hidden');
+      if (select) select.classList.add('hidden');
+      if (app) app.classList.remove('hidden');
 
       updateDomainUI(domain);
       switchTab('trading');
-      toggleSlidebar(true); // Open Slidebar after selection as designed
+      toggleSlidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function backToSelection() {
       playTone(392.00, 'sine', 0.15);
       hasSelectedDomain = false;
-      document.getElementById('application-stage').classList.add('hidden');
-      document.getElementById('selection-stage').classList.remove('hidden');
+      const hero = document.getElementById('hero-stage');
+      const verif = document.getElementById('verification-stage');
+      const select = document.getElementById('selection-stage');
+      const app = document.getElementById('application-stage');
+
+      if (hero) hero.classList.add('hidden');
+      if (verif) verif.classList.add('hidden');
+      if (app) app.classList.add('hidden');
+      if (select) select.classList.remove('hidden');
+
       toggleSlidebar(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -158,6 +289,7 @@ export function getClientEngineScript(): string {
     function switchDomain(domain) {
       playTone(523.25, 'sine', 0.15);
       activeCategory = domain;
+      safeStorage.setItem('lurl_standalone_domain', domain);
       updateDomainUI(domain);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -289,7 +421,7 @@ export function getClientEngineScript(): string {
 
       if (code === MASTER_VIP_PASSWORD || currentUser.isVip) {
         currentUser.isVip = true;
-        try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser)); } catch (e) {}
+        safeStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
         initUserDisplay();
         closeVipModal();
         playTone(880, 'sine', 0.25);
@@ -326,7 +458,7 @@ export function getClientEngineScript(): string {
       if (input && input.value.includes('@')) {
         currentUser.email = input.value.trim();
         currentUser.isVip = isPrivilegedEmail(currentUser.email);
-        try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser)); } catch (e) {}
+        safeStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
         initUserDisplay();
         closeProfileModal();
         showModal('Identity Updated', '<p class="text-emerald-400">✓ Account identity saved and masked for privacy (' + escapeHtml(maskEmail(currentUser.email)) + ')</p>');
@@ -851,7 +983,7 @@ export function getClientEngineScript(): string {
         dateEl.innerText = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       }
       try {
-        const stored = localStorage.getItem('lurl_daily_business_focus_v1');
+        const stored = safeStorage.getItem('lurl_daily_business_focus_v1');
         if (stored) {
           const data = JSON.parse(stored);
           const today = new Date().toISOString().split('T')[0];
@@ -887,7 +1019,7 @@ export function getClientEngineScript(): string {
       try {
         const today = new Date().toISOString().split('T')[0];
         const goal = textEl?.innerText || '';
-        localStorage.setItem('lurl_daily_business_focus_v1', JSON.stringify({
+        safeStorage.setItem('lurl_daily_business_focus_v1', JSON.stringify({
           date: today,
           goal: goal,
           completed: completed,
@@ -1214,7 +1346,7 @@ export function getClientEngineScript(): string {
       if (container) {
         container.innerHTML += \`
           <div class="p-2 rounded bg-[#141824] border border-[#252c3d] text-gray-300">
-            <span class="text-[#f8b179] font-bold">@\${escapeHtml(currentUser.email.split('@')[0])}:</span> \${escapeHtml(text)}
+            <span class="text-[#f8b179] font-bold">@\${escapeHtml((currentUser?.email || 'executive@lurl.vip').split('@')[0])}:</span> \${escapeHtml(text)}
           </div>
         \`;
         container.scrollTop = container.scrollHeight;

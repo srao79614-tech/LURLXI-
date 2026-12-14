@@ -1,7 +1,10 @@
+import { getStandaloneCssContent } from '../standaloneCssSource.ts';
+
 /**
  * Styles, Head tags, and fonts for Standalone LURL HTML
  */
 export function getStylesAndHead(): string {
+  const standaloneCss = getStandaloneCssContent();
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +17,15 @@ export function getStylesAndHead(): string {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Standalone CSS Core */
+    ${standaloneCss}
+
+    /* Fallback essential utilities */
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
     * { box-sizing: border-box; }
     html, body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;

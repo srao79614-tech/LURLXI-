@@ -391,7 +391,7 @@ export const VipChatBox: React.FC<VipChatBoxProps> = ({
               </form>
 
               <p className="text-[10px] text-gray-500 font-mono">
-                Proprietary Google Gemini 3.8 Intelligence • Authorized Executive Clearance Active
+                Proprietary Google Gemini 4 Intelligence • Authorized Executive Clearance Active
               </p>
             </div>
           ) : (

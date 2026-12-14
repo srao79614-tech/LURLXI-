@@ -141,73 +141,50 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Complete and enter platform, play original intro music once, and transition directly to dashboard
-  const finalizeEntryToDashboard = (
+  // Complete Step 1 Gmail Verification and advance cleanly to Step 2 onboarding
+  const completeStep1Verification = (
     targetEmail: string,
-    userAge: number,
-    userName: string,
-    userProfession: string,
-    userAvatar: string
+    suggestedName?: string,
+    suggestedAvatar?: string
   ) => {
     const cleanEmail = targetEmail.trim().toLowerCase();
     const isVip = true;
 
-    // Save profile state permanently
-    const profile = getUserProfile(cleanEmail, selectedTrack);
-    profile.age = userAge;
-    profile.name = userName.trim() || cleanEmail.split('@')[0];
-    profile.profession = userProfession.trim() || 'Executive Professional';
-    profile.avatarUrl = userAvatar;
-    profile.selectedCategory = selectedTrack;
-    profile.isVip = isVip;
-    profile.role = isVip ? 'VIP Executive Founder' : userProfession;
-    profile.hasEnteredWebsite = true;
-    profile.savedStage = 'application';
-    saveUserProfile(profile);
+    const existing = getUserProfile(cleanEmail, selectedTrack);
+    if (suggestedName && (!existing.name || existing.name === 'Guest Explorer')) {
+      existing.name = suggestedName.trim();
+    }
+    if (suggestedAvatar && !existing.avatarUrl) {
+      existing.avatarUrl = suggestedAvatar;
+    }
+    existing.isVip = isVip;
+    saveUserProfile(existing);
 
-    // Mark personal profile setup as completed across all key variants
     try {
-      localStorage.setItem(`lurl_profile_setup_done_${cleanEmail}`, 'true');
-      localStorage.setItem(`lurl_age_profile_done_${cleanEmail}`, 'true');
-      localStorage.setItem('lurl_profile_setup_done', 'true');
-      localStorage.setItem('lurl_age_profile_done', 'true');
-      localStorage.setItem('lurl_user_age', String(userAge));
-      localStorage.setItem('lurl_user_profession', profile.profession);
       localStorage.setItem('lurl_gmail_verified_v4', 'true');
-      localStorage.setItem('lurl_platform_entered_v4', 'true');
-      localStorage.setItem('lurl_active_stage', 'application');
-      localStorage.setItem('lurl_active_tab', 'performance');
+      localStorage.setItem(`lurl_verified_email_${cleanEmail}`, 'true');
       sessionStorage.setItem('lurl_gmail_verified_v4', 'true');
-      sessionStorage.setItem('lurl_platform_entered_v4', 'true');
     } catch {}
 
     const session = {
       email: cleanEmail,
-      name: profile.name,
-      age: userAge,
-      profession: profile.profession,
+      name: existing.name || suggestedName || cleanEmail.split('@')[0],
+      age: existing.age || age,
+      profession: existing.profession || profession,
       verified: true,
       isVerified: true,
       verifiedAt: Date.now(),
       provider: 'gmail' as const,
       isVip,
-      hasEnteredWebsite: true,
-      profile,
+      hasEnteredWebsite: false,
+      profile: existing,
     };
 
     saveUserSession(session);
 
-    // Play the original pleasant background music ONE TIME only
-    playNetflixIntroSound();
-    setStep('entering');
-
-    // Notify parent to open dashboard immediately
     if (onSuccess) onSuccess(session);
     if (onVerificationSuccess) onVerificationSuccess(session.email);
-
-    setTimeout(() => {
-      onClose();
-    }, 400);
+    onClose();
   };
 
   const handleFirebaseGoogleSignIn = async () => {
@@ -231,20 +208,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           role: isPrivilegedAdminEmail(cleanEmail) ? 'VIP Executive Founder' : profession,
         });
 
-        // If first time profile setup, go to Step 2
-        if (!isProfileAlreadyCompleted(cleanEmail)) {
-          setIsLoading(false);
-          setStep('profile-setup');
-        } else {
-          finalizeEntryToDashboard(cleanEmail, age, nameCandidate, profession, avatarUrl);
-        }
+        playSuccessChime();
+        completeStep1Verification(cleanEmail, nameCandidate, fbUser.photoURL || undefined);
       }
     } catch (err: any) {
       console.warn('Firebase login fallback:', err);
       if (err?.code === 'auth/popup-closed-by-user') {
-        setErrorMsg('Sign-in cancelled. You can also use 1-click verification.');
+        setErrorMsg('Sign-in cancelled. Enter your Gmail below for quick OTP verification.');
       } else {
-        setErrorMsg('Firebase Sign-In initialized. You can also use 1-click verification.');
+        setErrorMsg('Enter your Gmail ID below for instant 6-digit OTP verification.');
       }
     } finally {
       setIsLoading(false);
@@ -320,18 +292,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       }
 
       playSuccessChime();
-
-      try {
-        localStorage.setItem('lurl_gmail_verified_v4', 'true');
-        localStorage.setItem(`lurl_verified_email_${cleanEmail}`, 'true');
-      } catch {}
-
-      // Check if user has already set up their personal profile
-      if (!isProfileAlreadyCompleted(cleanEmail)) {
-        setStep('profile-setup');
-      } else {
-        finalizeEntryToDashboard(cleanEmail, age, displayName, profession, avatarUrl);
-      }
+      completeStep1Verification(cleanEmail);
     } catch (err: any) {
       setErrorMsg('Error verifying code. Please check your connection and retry.');
     } finally {
@@ -343,12 +304,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     playClickSound();
     const cleanEmail = defaultEmail.toLowerCase();
     setEmail(cleanEmail);
-
-    if (!isProfileAlreadyCompleted(cleanEmail)) {
-      setStep('profile-setup');
-    } else {
-      finalizeEntryToDashboard(cleanEmail, age, displayName, profession, avatarUrl);
-    }
+    completeStep1Verification(cleanEmail);
   };
 
   const handleProfileSubmit = (e: React.FormEvent) => {
@@ -367,11 +323,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
     setErrorMsg(null);
     playClickSound();
-    finalizeEntryToDashboard(email, age, displayName, profession, avatarUrl);
+    completeStep1Verification(email, displayName, avatarUrl);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -512,7 +468,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
-                    STEP 2 OF 2 • SECURE OTP VERIFICATION
+                    STEP 1 OF 2 • OTP VERIFICATION
                   </span>
                   <span className="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-mono rounded-full">
                     HMAC-SHA256

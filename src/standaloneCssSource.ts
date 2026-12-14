@@ -9,17 +9,13 @@
 export function getStandaloneCssContent(): string {
   return `/* ==========================================================================
    LURL EXECUTIVE CODEX & TRADING TERMINAL — STANDALONE STYLESHEET
-   Version: 3.8.0 Production Standalone
+   Version: 4.0.0 Production Standalone
    No external dependencies required. Standalone error-free stylesheet.
    ========================================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* --- 1. Global Reset & Box Sizing --- */
 *, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {

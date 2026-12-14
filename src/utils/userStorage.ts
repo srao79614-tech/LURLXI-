@@ -614,9 +614,12 @@ export async function restoreFullVaultFromServer(email: string, onRestored?: (da
       } catch {}
     }
 
-    // 2. Restore profile & performance
+    // 2. Ensure profile is always populated and restore profile & performance
+    if (data && !data.profile) {
+      data.profile = getUserProfile(cleanEmail);
+    }
     if (data && data.profile) {
-      saveUserProfile(data.profile, cleanEmail);
+      data.profile = saveUserProfile(data.profile, cleanEmail);
     }
     if (data && data.performance) {
       saveUserPerformance(data.performance, cleanEmail);

@@ -79,7 +79,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </h1>
 
       <p className="mt-4 text-sm sm:text-base lg:text-lg text-[#9ca3af] max-w-2xl leading-relaxed">
-        The definitive operating system for <strong className="text-white">Precision Trading</strong>, <strong className="text-white">AI Dropshipping</strong>, <strong className="text-white">Enterprise E-Commerce</strong>, and <strong className="text-white">AI Startups</strong>. Integrated with Google Gemini 3.8 Flash voice AI and personal performance telemetry.
+        The definitive operating system for <strong className="text-white">Precision Trading</strong>, <strong className="text-white">AI Dropshipping</strong>, <strong className="text-white">Enterprise E-Commerce</strong>, and <strong className="text-white">AI Startups</strong>. Integrated with Google Gemini 4 Hydrogen voice AI and personal performance telemetry.
       </p>
 
       {/* Primary Action Buttons */}

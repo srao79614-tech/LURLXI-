@@ -173,7 +173,7 @@ export const SlideBarMenu: React.FC<SlideBarMenuProps> = ({
     {
       id: 'ai-chat',
       label: 'AI Autonomous Advisor',
-      desc: 'Self-adapting Gemini 3.8 Flash-Intelligence with voice synthesis',
+      desc: 'Self-adapting Gemini 4 Hydrogen intelligence with voice synthesis',
       icon: Bot,
       stage: 'application' as const,
       tab: 'ai-chat' as const,
@@ -686,6 +686,37 @@ export const SlideBarMenu: React.FC<SlideBarMenuProps> = ({
                   </span>
                 </button>
               </div>
+
+              {/* Standalone Autonomous Website Launcher */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playClickSound();
+                    onClose();
+                    onOpenStandaloneDownload();
+                  }}
+                  className="w-full p-2.5 rounded-xl bg-gradient-to-r from-[#17130e] to-[#0e121a] hover:from-[#241c12] hover:to-[#141b26] border border-[#d47a37]/40 hover:border-[#f8b179] transition-all flex items-center justify-between text-left cursor-pointer group shadow-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#d47a37]/20 border border-[#d47a37]/40 flex items-center justify-center text-[#f8b179]">
+                      <Download className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-white group-hover:text-[#f8b179] transition-colors flex items-center gap-1.5">
+                        <span>Standalone Website Viewer</span>
+                        <Sparkles className="w-3 h-3 text-[#f8b179]" />
+                      </div>
+                      <div className="text-[10px] text-gray-400">
+                        Autonomous offline HTML & complete self-contained suite
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-[9px] font-mono text-[#f8b179] px-2 py-0.5 rounded-full bg-[#d47a37]/15 border border-[#d47a37]/30">
+                    Open ↗
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* BOTTOM HUD COMMAND CENTER */}
@@ -741,7 +772,7 @@ export const SlideBarMenu: React.FC<SlideBarMenuProps> = ({
               <div className="flex items-center justify-between text-[10px] text-gray-400 px-1 pt-1">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-mono text-gray-300">Gemini 3.8 Intelligence</span>
+                  <span className="font-mono text-gray-300">Gemini 4 Intelligence</span>
                 </span>
                 <span className="font-mono text-[#6b7280]">Wipe ➔ to dismiss</span>
               </div>

@@ -15,13 +15,10 @@ export function getActiveServerOrigin(): string {
       !origin.startsWith('file:') &&
       !origin.includes('about:blank')
     ) {
-      if (origin.includes('ais-dev-')) {
-        return origin.replace('ais-dev-', 'ais-pre-');
-      }
       return origin;
     }
   }
-  return 'https://ais-pre-jarlnydtozntujr3q4ekgz-174979012702.asia-southeast1.run.app';
+  return '';
 }
 
 export function getDirectHtmlViewUrl(): string {
@@ -41,7 +38,7 @@ export function getDirectCssDownloadUrl(): string {
 
 /**
  * Safely requests opening the standalone independent website in the in-app viewer.
- * Avoids window.open / external redirects that trigger Google Cloud Run 403 Forbidden errors.
+ * Dispatches event for the in-app standalone modal viewer.
  */
 export function openStandaloneInNewTab(): void {
   try {
@@ -53,5 +50,6 @@ export function openStandaloneInNewTab(): void {
     downloadStandaloneHtmlFile('LURL.html');
   }
 }
+
 
 

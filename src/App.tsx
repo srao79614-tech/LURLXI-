@@ -33,6 +33,7 @@ import { AdMobBannerUnit, AdMobAppOpenAdModal } from './components/AdMobBannerUn
 import { FacetHeroEntry } from './components/FacetHeroEntry';
 import { Step2OnboardingModal } from './components/Step2OnboardingModal';
 import { DashboardVideoBackground } from './components/DashboardVideoBackground';
+import { StandaloneViewerModal } from './components/StandaloneViewerModal';
 import { getActiveServerOrigin } from './utils/urlHelper';
 import { calculateUserTenure, getTierBadgeStyle } from './utils/tierSystem';
 import {
@@ -204,6 +205,7 @@ export default function App() {
   const [isSecurityShieldModalOpen, setIsSecurityShieldModalOpen] = useState(false);
   const [isSlideBarOpen, setIsSlideBarOpen] = useState(false);
   const [isStep2OnboardingOpen, setIsStep2OnboardingOpen] = useState(false);
+  const [isStandaloneViewerOpen, setIsStandaloneViewerOpen] = useState(false);
   const [chatbotQuery, setChatbotQuery] = useState<string>('');
   const [isBgmOn, setIsBgmOn] = useState(false);
   const [progressResetCounter, setProgressResetCounter] = useState(0);
@@ -329,6 +331,15 @@ export default function App() {
     return () => window.removeEventListener('lurl-module-completed', handleModuleCompleted);
   }, []);
 
+  // Listen for standalone viewer opening requests across all components
+  useEffect(() => {
+    const handleOpenViewer = () => {
+      setIsStandaloneViewerOpen(true);
+    };
+    window.addEventListener('lurl-open-standalone-viewer', handleOpenViewer);
+    return () => window.removeEventListener('lurl-open-standalone-viewer', handleOpenViewer);
+  }, []);
+
   // Guarantee that slide bar never appears or stays open before the selection process
   useEffect(() => {
     if (stage !== 'application' || !isVerifiedAndEntered) {
@@ -404,9 +415,11 @@ export default function App() {
     if (userSession?.email && userSession.isVerified) {
       setPermanentEmailCookie(userSession.email);
       syncProfileFromServer(userSession.email, (synced) => {
-        setUserProfile(synced);
-        if (synced.selectedCategory) {
-          setSelectedCategory(synced.selectedCategory);
+        if (synced) {
+          setUserProfile(synced);
+          if (synced.selectedCategory) {
+            setSelectedCategory(synced.selectedCategory);
+          }
         }
       });
       syncPerformanceFromServer(userSession.email);
@@ -638,17 +651,17 @@ export default function App() {
     } catch (e) {}
     window.dispatchEvent(new CustomEvent('lurl-account-changed', { detail: { email: session.email } }));
 
-    // Restore & sync full permanent vault from server disk for this Gmail account
+    // Restore & sync full permanent vault from server disk for this Gmail account in background
     restoreFullVaultFromServer(session.email, (restored) => {
-      setUserProfile(restored.profile);
-      if (restored.profile.selectedCategory) {
-        setSelectedCategory(restored.profile.selectedCategory);
+      if (restored?.profile) {
+        setUserProfile(restored.profile);
+        if (restored.profile.selectedCategory) {
+          setSelectedCategory(restored.profile.selectedCategory);
+        }
+        if (restored.profile.preferredTab && restored.profile.preferredTab !== 'home' && restored.profile.preferredTab !== 'select') {
+          setActiveTab(restored.profile.preferredTab);
+        }
       }
-      if (restored.profile.preferredTab && restored.profile.preferredTab !== 'home' && restored.profile.preferredTab !== 'select') {
-        setActiveTab(restored.profile.preferredTab);
-      }
-      setStage('application');
-      setHasEnteredWebsite(true);
       window.dispatchEvent(new CustomEvent('lurl-account-changed', { detail: { email: session.email } }));
     }).then(() => {
       syncFullVaultToServer(session.email);
@@ -750,7 +763,7 @@ export default function App() {
                     playClickSound();
                     setIsVipChatBoxOpen(true);
                   }}
-                  title="VIP Google Inside • Click to open Gemini 3.8 Intelligence"
+                  title="VIP Google Inside • Click to open Gemini 4 Intelligence"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-amber-600/20 hover:from-amber-500/35 hover:to-amber-600/35 border border-amber-500/50 text-[11px] font-mono font-bold text-[#ffd700] tracking-wider transition-all cursor-pointer shadow-[0_0_15px_rgba(255,215,0,0.25)] hover:scale-105"
                 >
                   <Crown className="w-3.5 h-3.5 text-[#ffd700] drop-shadow-[0_0_8px_rgba(255,215,0,0.8)] shrink-0 animate-pulse" />
@@ -1589,8 +1602,7 @@ export default function App() {
             onOpenVipChatBox={() => setIsVipChatBoxOpen(true)}
             onOpenSecuritySentinel={() => setIsSecurityShieldModalOpen(true)}
             onOpenStandaloneDownload={() => {
-              setStage('application');
-              setActiveTab('performance');
+              setIsStandaloneViewerOpen(true);
             }}
             onOpenAuth={() => setIsAuthModalOpen(true)}
             isBgmOn={isBgmOn}
@@ -1670,6 +1682,12 @@ export default function App() {
           />
         </>
       )}
+
+      {/* Standalone Autonomous Website Viewer Modal */}
+      <StandaloneViewerModal
+        isOpen={isStandaloneViewerOpen}
+        onClose={() => setIsStandaloneViewerOpen(false)}
+      />
     </div>
   );
 }

@@ -21,6 +21,8 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const onStartLurlxiRef = useRef(onStartLurlxi);
+  onStartLurlxiRef.current = onStartLurlxi;
   const [isDefinitionsOpen, setIsDefinitionsOpen] = useState(false);
   const [isShattered, setIsShattered] = useState(false);
 
@@ -30,32 +32,43 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
     const canvas = canvasRef.current;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let animId: number | null = null;
+    let shatterTimer: ReturnType<typeof setTimeout> | null = null;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let disposed = false;
 
-    // Camera: perspective fov 30°, 1 world unit = 1 CSS px at z=0
-    const fov = 30;
-    const cameraZ = (height / 2) / Math.tan((fov * Math.PI / 180) / 2);
-    const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 10000);
-    camera.position.set(0, 0, cameraZ);
-    camera.lookAt(0, 0, 0);
+    const handleFallbackOnlyShatter = () => {
+      if (disposed) return;
+      setIsShattered(true);
+      onStartLurlxiRef.current?.();
+    };
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050507);
+    try {
+      // Camera: perspective fov 30°, 1 world unit = 1 CSS px at z=0
+      const fov = 30;
+      const cameraZ = (height / 2) / Math.tan((fov * Math.PI / 180) / 2);
+      const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 10000);
+      camera.position.set(0, 0, cameraZ);
+      camera.lookAt(0, 0, 0);
 
-    // Renderer: ACES filmic, DPR capped at 2
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050507);
 
-    // Environment: PMREM RoomEnvironment, environmentIntensity .42
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.42;
+      // Renderer: ACES filmic, DPR capped at 2
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(width, height);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+
+      // Environment: PMREM RoomEnvironment, environmentIntensity .42
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.42;
 
     // Soft white-blue key light top-left
     const keyLight = new THREE.DirectionalLight(0xd8e8ff, 1.8);
@@ -351,13 +364,13 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
     window.addEventListener('resize', handleResize);
 
     // Render Loop
-    let animId: number;
     let shattered = false;
     let shatterTime = 0;
     const raycaster = new THREE.Raycaster();
     let lastT = performance.now();
 
     const animate = (currentTime: number) => {
+      if (disposed || !renderer) return;
       animId = requestAnimationFrame(animate);
 
       const delta = Math.min((currentTime - lastT) / 1000, 0.05);
@@ -399,9 +412,9 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
           }
         } else {
           const elapsed = (currentTime - shatterTime) / 1000;
-          const stagger = (p.userData.index || 0) * 0.025;
+          const stagger = (p.userData.index || 0) * 0.02;
           const t = Math.max(0, elapsed - stagger);
-          const ease = Math.pow(t / 0.72, 3);
+          const ease = Math.pow(t / 0.36, 3);
 
           p.position.x = p.userData.basePos.x + p.userData.shatterVel.x * ease;
           p.position.y = p.userData.basePos.y + p.userData.shatterVel.y * ease - 400 * Math.pow(ease, 2);
@@ -418,36 +431,47 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
 
     animId = requestAnimationFrame(animate);
 
-    // Shatter handler exposed
+    // Shatter handler exposed — smoothly triggers Step 1 right after shatter without popup overlap
     const triggerShatterAnim = () => {
-      if (shattered) return;
+      if (shattered) {
+        onStartLurlxiRef.current?.();
+        return;
+      }
       shattered = true;
       setIsShattered(true);
+      setIsDefinitionsOpen(false);
       shatterTime = performance.now();
 
-      // Show definitions after 0.28s
-      setTimeout(() => {
-        setIsDefinitionsOpen(true);
-      }, 280);
-
-      // Call startLurlxi after 0.72s shatter completes
-      setTimeout(() => {
-        if (onStartLurlxi) onStartLurlxi();
-      }, 720);
+      shatterTimer = setTimeout(() => {
+        if (!disposed) {
+          onStartLurlxiRef.current?.();
+        }
+      }, 320);
     };
 
     (canvas as any).__triggerShatter = triggerShatterAnim;
     (window as any).startLURLXI = triggerShatterAnim;
 
     return () => {
-      cancelAnimationFrame(animId);
+      disposed = true;
+      if (animId !== null) cancelAnimationFrame(animId);
+      if (shatterTimer) clearTimeout(shatterTimer);
       delete (window as any).startLURLXI;
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('resize', handleResize);
-      renderer.dispose();
+      renderer?.dispose();
     };
-  }, [onStartLurlxi]);
+    } catch (err) {
+      console.warn('3D hero fallback mode active:', err);
+      (canvas as any).__triggerShatter = handleFallbackOnlyShatter;
+      (window as any).startLURLXI = handleFallbackOnlyShatter;
+      return () => {
+        disposed = true;
+        delete (window as any).startLURLXI;
+      };
+    }
+  }, []);
 
   const handleShatterClick = () => {
     playClickSound();
@@ -455,11 +479,19 @@ export const FacetHeroEntry: React.FC<FacetHeroEntryProps> = ({
       (window as any).startLURLXI();
     } else if (canvasRef.current && (canvasRef.current as any).__triggerShatter) {
       (canvasRef.current as any).__triggerShatter();
+    } else {
+      setIsShattered(true);
+      onStartLurlxiRef.current?.();
     }
   };
 
   return (
-    <div ref={containerRef} className="fixed inset-0 w-screen h-screen z-50 bg-[#050507] overflow-hidden select-none">
+    <div
+      ref={containerRef}
+      className={`fixed inset-0 w-screen h-screen z-50 bg-[#050507] overflow-hidden select-none transition-opacity duration-300 ${
+        isShattered ? 'pointer-events-none opacity-85' : ''
+      }`}
+    >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
 
       {/* Top Glass Nav Bar */}

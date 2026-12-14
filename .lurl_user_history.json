@@ -62,5 +62,394 @@
       }
     ],
     "lastSavedAt": 1794211827361
+  },
+  "audit.user.1797261738652@gmail.com": {
+    "email": "audit.user.1797261738652@gmail.com",
+    "courses": {},
+    "totalMinutes": 145,
+    "totalStudyMinutes": 145,
+    "overallMastery": 28,
+    "performanceMetrics": {
+      "overallMastery": 28,
+      "studyStreakDays": 5,
+      "totalQuizzesPassed": 4,
+      "totalSimulationTrades": 12,
+      "conceptRetentionRate": 84,
+      "retentionRate": 88,
+      "disciplineScore": 92
+    },
+    "weeklyVelocity": [
+      {
+        "day": "Mon",
+        "minutes": 25,
+        "comprehension": 80
+      },
+      {
+        "day": "Tue",
+        "minutes": 35,
+        "comprehension": 85
+      },
+      {
+        "day": "Wed",
+        "minutes": 20,
+        "comprehension": 78
+      },
+      {
+        "day": "Thu",
+        "minutes": 40,
+        "comprehension": 90
+      },
+      {
+        "day": "Fri",
+        "minutes": 15,
+        "comprehension": 82
+      },
+      {
+        "day": "Sat",
+        "minutes": 50,
+        "comprehension": 92
+      },
+      {
+        "day": "Sun",
+        "minutes": 30,
+        "comprehension": 88
+      }
+    ],
+    "lastActive": 1797261740464,
+    "history": [
+      {
+        "id": "act_init_audit.user.1797261738652%40gmail.com_1",
+        "timestamp": 1797261440464,
+        "category": "auth",
+        "title": "Account Workspace Initialized",
+        "description": "Isolated permanent activity vault active for audit.user.1797261738652@gmail.com."
+      }
+    ],
+    "lastSavedAt": 1797261740511
+  },
+  "audit.diag.1797261778757@gmail.com": {
+    "email": "audit.diag.1797261778757@gmail.com",
+    "courses": {},
+    "totalMinutes": 145,
+    "totalStudyMinutes": 145,
+    "overallMastery": 28,
+    "performanceMetrics": {
+      "overallMastery": 28,
+      "studyStreakDays": 5,
+      "totalQuizzesPassed": 4,
+      "totalSimulationTrades": 12,
+      "conceptRetentionRate": 84,
+      "retentionRate": 88,
+      "disciplineScore": 92
+    },
+    "weeklyVelocity": [
+      {
+        "day": "Mon",
+        "minutes": 25,
+        "comprehension": 80
+      },
+      {
+        "day": "Tue",
+        "minutes": 35,
+        "comprehension": 85
+      },
+      {
+        "day": "Wed",
+        "minutes": 20,
+        "comprehension": 78
+      },
+      {
+        "day": "Thu",
+        "minutes": 40,
+        "comprehension": 90
+      },
+      {
+        "day": "Fri",
+        "minutes": 15,
+        "comprehension": 82
+      },
+      {
+        "day": "Sat",
+        "minutes": 50,
+        "comprehension": 92
+      },
+      {
+        "day": "Sun",
+        "minutes": 30,
+        "comprehension": 88
+      }
+    ],
+    "lastActive": 1797261780345,
+    "history": [
+      {
+        "id": "act_init_audit.diag.1797261778757%40gmail.com_1",
+        "timestamp": 1797261480345,
+        "category": "auth",
+        "title": "Account Workspace Initialized",
+        "description": "Isolated permanent activity vault active for audit.diag.1797261778757@gmail.com."
+      }
+    ],
+    "lastSavedAt": 1797261780607
+  },
+  "audit.user.1797261847849@gmail.com": {
+    "email": "audit.user.1797261847849@gmail.com",
+    "courses": {},
+    "totalMinutes": 145,
+    "totalStudyMinutes": 145,
+    "overallMastery": 28,
+    "performanceMetrics": {
+      "overallMastery": 28,
+      "studyStreakDays": 5,
+      "totalQuizzesPassed": 4,
+      "totalSimulationTrades": 12,
+      "conceptRetentionRate": 84,
+      "retentionRate": 88,
+      "disciplineScore": 92
+    },
+    "weeklyVelocity": [
+      {
+        "day": "Mon",
+        "minutes": 25,
+        "comprehension": 80
+      },
+      {
+        "day": "Tue",
+        "minutes": 35,
+        "comprehension": 85
+      },
+      {
+        "day": "Wed",
+        "minutes": 20,
+        "comprehension": 78
+      },
+      {
+        "day": "Thu",
+        "minutes": 40,
+        "comprehension": 90
+      },
+      {
+        "day": "Fri",
+        "minutes": 15,
+        "comprehension": 82
+      },
+      {
+        "day": "Sat",
+        "minutes": 50,
+        "comprehension": 92
+      },
+      {
+        "day": "Sun",
+        "minutes": 30,
+        "comprehension": 88
+      }
+    ],
+    "lastActive": 1797261862233,
+    "history": [
+      {
+        "id": "act_1797261862206_xj9kp",
+        "timestamp": 1797261862206,
+        "category": "trading",
+        "type": "trading",
+        "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+        "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+        "metadata": {
+          "modelUsed": "Gemini 3.8 Flash Core"
+        }
+      },
+      {
+        "id": "act_1797261862205_no9e9",
+        "timestamp": 1797261862205,
+        "category": "ai_query",
+        "type": "ai_query",
+        "title": "AI Question: What is 1% risk per trade?",
+        "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+        "metadata": {
+          "0": "audit.user.1797261847849@gmail.com",
+          "category": "trading"
+        }
+      },
+      {
+        "id": "act_init_audit.user.1797261847849%40gmail.com_1",
+        "timestamp": 1797261549581,
+        "category": "auth",
+        "title": "Account Workspace Initialized",
+        "description": "Isolated permanent activity vault active for audit.user.1797261847849@gmail.com."
+      }
+    ],
+    "lastSavedAt": 1797261862609
+  },
+  "audit.user.1797261961139@gmail.com": {
+    "email": "audit.user.1797261961139@gmail.com",
+    "courses": {},
+    "totalMinutes": 145,
+    "totalStudyMinutes": 145,
+    "overallMastery": 28,
+    "performanceMetrics": {
+      "overallMastery": 28,
+      "studyStreakDays": 5,
+      "totalQuizzesPassed": 4,
+      "totalSimulationTrades": 12,
+      "conceptRetentionRate": 84,
+      "retentionRate": 88,
+      "disciplineScore": 92
+    },
+    "weeklyVelocity": [
+      {
+        "day": "Mon",
+        "minutes": 25,
+        "comprehension": 80
+      },
+      {
+        "day": "Tue",
+        "minutes": 35,
+        "comprehension": 85
+      },
+      {
+        "day": "Wed",
+        "minutes": 20,
+        "comprehension": 78
+      },
+      {
+        "day": "Thu",
+        "minutes": 40,
+        "comprehension": 90
+      },
+      {
+        "day": "Fri",
+        "minutes": 15,
+        "comprehension": 82
+      },
+      {
+        "day": "Sat",
+        "minutes": 50,
+        "comprehension": 92
+      },
+      {
+        "day": "Sun",
+        "minutes": 30,
+        "comprehension": 88
+      }
+    ],
+    "lastActive": 1797261975649,
+    "history": [
+      {
+        "id": "act_1797261975611_i1k08",
+        "timestamp": 1797261975611,
+        "category": "trading",
+        "type": "trading",
+        "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+        "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+        "metadata": {
+          "modelUsed": "Gemini 3.8 Flash Core"
+        }
+      },
+      {
+        "id": "act_1797261975609_txcj8",
+        "timestamp": 1797261975609,
+        "category": "ai_query",
+        "type": "ai_query",
+        "title": "AI Question: What is 1% risk per trade?",
+        "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+        "metadata": {
+          "0": "audit.user.1797261961139@gmail.com",
+          "category": "trading"
+        }
+      },
+      {
+        "id": "act_init_audit.user.1797261961139%40gmail.com_1",
+        "timestamp": 1797261663111,
+        "category": "auth",
+        "title": "Account Workspace Initialized",
+        "description": "Isolated permanent activity vault active for audit.user.1797261961139@gmail.com."
+      }
+    ],
+    "lastSavedAt": 1797261976003
+  },
+  "audit.user.1797262065913@gmail.com": {
+    "email": "audit.user.1797262065913@gmail.com",
+    "courses": {},
+    "totalMinutes": 145,
+    "totalStudyMinutes": 145,
+    "overallMastery": 28,
+    "performanceMetrics": {
+      "overallMastery": 28,
+      "studyStreakDays": 5,
+      "totalQuizzesPassed": 4,
+      "totalSimulationTrades": 12,
+      "conceptRetentionRate": 84,
+      "retentionRate": 88,
+      "disciplineScore": 92
+    },
+    "weeklyVelocity": [
+      {
+        "day": "Mon",
+        "minutes": 25,
+        "comprehension": 80
+      },
+      {
+        "day": "Tue",
+        "minutes": 35,
+        "comprehension": 85
+      },
+      {
+        "day": "Wed",
+        "minutes": 20,
+        "comprehension": 78
+      },
+      {
+        "day": "Thu",
+        "minutes": 40,
+        "comprehension": 90
+      },
+      {
+        "day": "Fri",
+        "minutes": 15,
+        "comprehension": 82
+      },
+      {
+        "day": "Sat",
+        "minutes": 50,
+        "comprehension": 92
+      },
+      {
+        "day": "Sun",
+        "minutes": 30,
+        "comprehension": 88
+      }
+    ],
+    "lastActive": 1797262067729,
+    "history": [
+      {
+        "id": "act_1797262081932_v52yy",
+        "timestamp": 1797262081932,
+        "category": "trading",
+        "type": "trading",
+        "title": "AI Chatbot (TRADING): \"What is 1% risk per trade?\"",
+        "description": "Clarified via Gemini 3.8 Flash Core & saved to account vault.",
+        "metadata": {
+          "modelUsed": "Gemini 3.8 Flash Core"
+        }
+      },
+      {
+        "id": "act_1797262081929_dyaqs",
+        "timestamp": 1797262081929,
+        "category": "ai_query",
+        "type": "ai_query",
+        "title": "AI Question: What is 1% risk per trade?",
+        "description": "### (1) Direct Answer & Executive Thesis\nIn quantitative trading and capital compounding, sustainabl",
+        "metadata": {
+          "0": "audit.user.1797262065913@gmail.com",
+          "category": "trading"
+        }
+      },
+      {
+        "id": "act_init_audit.user.1797262065913%40gmail.com_1",
+        "timestamp": 1797261767730,
+        "category": "auth",
+        "title": "Account Workspace Initialized",
+        "description": "Isolated permanent activity vault active for audit.user.1797262065913@gmail.com."
+      }
+    ],
+    "lastSavedAt": 1797262082339
   }
 }

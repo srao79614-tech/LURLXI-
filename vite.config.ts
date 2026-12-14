@@ -8,8 +8,6 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: [
-        'three',
-        /^three\/.*/,
         /^https:\/\/.*/,
       ],
     },

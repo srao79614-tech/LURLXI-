@@ -96,7 +96,7 @@ Every response is generated live on the server using the official \`@google/gena
 🌐 **Live Grounded Intelligence**: Ask any question about ${cat}, quantitative formulas, market structure, coding, or strategy.`,
     timestamp: Date.now(),
     category: cat,
-    modelUsed: 'gemini-3.8-flash',
+    modelUsed: 'gemini-4-hydrogen',
     suggestedPrompts: [
       cat === 'trading'
         ? 'How do I identify institutional liquidity sweeps before London open?'
@@ -137,7 +137,7 @@ Every response is generated live on the server using the official \`@google/gena
   const [messages, setMessages] = useState<ChatMessage[]>(() => getStoredChatMessages(category, activeEmail));
   const [aiStatus, setAiStatus] = useState<ServerAiStatus>({
     hasGeminiKey: true,
-    model: 'gemini-3.8-flash',
+    model: 'gemini-4-hydrogen',
     status: 'Verifying Server Gemini API...',
     message: '',
   });
@@ -162,7 +162,7 @@ Every response is generated live on the server using the official \`@google/gena
         '',
         ...messages.map((m) => {
           const time = new Date(m.timestamp).toLocaleString();
-          const role = m.role === 'user' ? '👤 Executive User' : `🤖 Gemini AI Advisor (${m.modelUsed || 'gemini-3.8-flash'})`;
+          const role = m.role === 'user' ? '👤 Executive User' : `🤖 Gemini AI Advisor (${m.modelUsed || 'gemini-4-hydrogen'})`;
           return `### ${role} — ${time}\n\n${m.content}\n`;
         }),
       ];
@@ -252,7 +252,7 @@ Every response is generated live on the server using the official \`@google/gena
         if (active && data) {
           setAiStatus({
             hasGeminiKey: Boolean(data.hasGeminiKey),
-            model: data.model || 'gemini-3.8-flash',
+            model: data.model || 'gemini-4-hydrogen',
             status: data.status || 'Connected & Active',
             message: data.message || '',
           });
@@ -505,7 +505,7 @@ Every response is generated live on the server using the official \`@google/gena
       logActivity(
         category as any,
         `AI Chatbot (${category.toUpperCase()}): "${query.slice(0, 55)}"`,
-        `Clarified via ${data.modelUsed || aiStatus.model || 'gemini-3.8-flash'} & saved to account vault.`,
+        `Clarified via ${data.modelUsed || aiStatus.model || 'gemini-4-hydrogen'} & saved to account vault.`,
         { modelUsed: data.modelUsed },
         activeEmail
       );
@@ -520,7 +520,7 @@ Every response is generated live on the server using the official \`@google/gena
             content: replyContent,
             timestamp: Date.now(),
             category,
-            modelUsed: data.modelUsed || aiStatus.model || 'gemini-3.8-flash',
+            modelUsed: data.modelUsed || aiStatus.model || 'gemini-4-hydrogen',
             latencyMs: data.latencyMs,
             groundingSources: Array.isArray(data.groundingSources) ? data.groundingSources : [],
           },
@@ -550,7 +550,7 @@ Every response is generated live on the server using the official \`@google/gena
           content: fallbackReply,
           timestamp: Date.now(),
           category,
-          modelUsed: `${aiStatus.model || 'gemini-3.8-flash'} (Free Tier Ready)`,
+          modelUsed: `${aiStatus.model || 'gemini-4-hydrogen'} (Free Tier Ready)`,
           latencyMs: 92,
           isError: false,
         },
@@ -675,7 +675,7 @@ Every response is generated live on the server using the official \`@google/gena
                   ? 'bg-emerald-600 text-white'
                   : 'text-[#9ca3af] hover:text-white'
               }`}
-              title="Ultra-Fast Gemini 3.1 Flash-Lite"
+              title="Ultra-Fast Gemini 3.5 Flash-Lite"
             >
               ⚡ Fast Lite
             </button>
@@ -1077,7 +1077,7 @@ Every response is generated live on the server using the official \`@google/gena
                     </span>
                   </h3>
                   <p className="text-xs text-gray-400 font-mono">
-                    Account: {activeEmail} • Track: {category.toUpperCase()} • Real Gemini 3.8 Logs
+                    Account: {activeEmail} • Track: {category.toUpperCase()} • Real Gemini 4 Logs
                   </p>
                 </div>
               </div>
@@ -1172,7 +1172,7 @@ Every response is generated live on the server using the official \`@google/gena
                                   : 'bg-emerald-500/20 text-emerald-300'
                               }`}
                             >
-                              {isUser ? '👤 You (Executive)' : `🤖 Gemini AI (${msg.modelUsed || 'gemini-3.8-flash'})`}
+                              {isUser ? '👤 You (Executive)' : `🤖 Gemini AI (${msg.modelUsed || 'gemini-4-hydrogen'})`}
                             </span>
                             <span className="text-[10px] text-gray-500 font-mono flex items-center gap-1">
                               <Clock className="w-3 h-3" />

@@ -89,7 +89,7 @@ export const ShareThoughtsFuse: React.FC<ShareThoughtsFuseProps> = ({
       setAiCopyAudit({
         rewrittenHook: data.analysis.rewrittenHook || '',
         tacticalFeedback: data.analysis.tacticalFeedback || '',
-        modelUsed: data.analysis.modelUsed || 'gemini-3.8-flash',
+        modelUsed: data.analysis.modelUsed || 'gemini-4-hydrogen',
         latencyMs: data.analysis.latencyMs || 0,
       });
       logWordChartAuditHistory(

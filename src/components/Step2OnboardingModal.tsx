@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CategoryType, UserProfile, UserSession } from '../types';
 import { Sparkles, Check, ArrowRight, ShieldCheck, TrendingUp, ShoppingBag, Rocket, Brain, Upload, X } from 'lucide-react';
 import { compressImageFile } from '../utils/imageCompressor';
+import { playNetflixIntroSound } from '../utils/soundEffects';
 
 interface Step2OnboardingModalProps {
   isOpen: boolean;
@@ -18,42 +19,35 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
   onComplete,
   onClose,
 }) => {
-  const [name, setName] = useState(initialProfile.name || userSession?.name || 'Executive Founder');
-  const [age, setAge] = useState(initialProfile.age || 26);
+  const safeProfile = initialProfile || ({} as Partial<UserProfile>);
+  const [name, setName] = useState(safeProfile.name || userSession?.name || 'Executive Founder');
+  const [age, setAge] = useState(safeProfile.age || 26);
+  const [profession, setProfession] = useState(safeProfile.profession || userSession?.profession || 'Quantitative Trader');
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>(
-    initialProfile.selectedCategory || 'trading'
+    safeProfile.selectedCategory || 'trading'
   );
-  const [avatarUrl, setAvatarUrl] = useState(initialProfile.avatarUrl || userSession?.profile?.avatarUrl || '');
+  const [avatarUrl, setAvatarUrl] = useState(safeProfile.avatarUrl || userSession?.profile?.avatarUrl || '');
   const [isSaving, setIsSaving] = useState(false);
 
+  useEffect(() => {
+    if (isOpen) {
+      const p = initialProfile || ({} as Partial<UserProfile>);
+      const emailPrefix = (userSession?.email || p.email || '').split('@')[0];
+      const nextName =
+        (p.name && p.name !== 'Guest Explorer' && p.name) ||
+        userSession?.name ||
+        emailPrefix ||
+        'Executive Founder';
+      setName(nextName);
+      setAge(Number(p.age || userSession?.age || 26));
+      setProfession(p.profession || userSession?.profession || 'Quantitative Trader');
+      setSelectedCategory(p.selectedCategory || 'trading');
+      setAvatarUrl(p.avatarUrl || userSession?.profile?.avatarUrl || '');
+      setIsSaving(false);
+    }
+  }, [isOpen, userSession?.email, initialProfile?.name, initialProfile?.age, initialProfile?.profession, initialProfile?.selectedCategory, initialProfile?.avatarUrl]);
+
   if (!isOpen) return null;
-
-  // Synthesized Web Audio Netflix-style Bass Drop
-  const playNetflixBassDrop = () => {
-    try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      if (ctx.state === 'suspended') ctx.resume();
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(140, now);
-      osc.frequency.exponentialRampToValueAtTime(32, now + 1.2);
-
-      gain.gain.setValueAtTime(0.35, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 1.2);
-    } catch (e) {}
-  };
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,27 +66,30 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
 
     setIsSaving(true);
 
-    // Play Netflix-style intro sound if first time
-    if (!localStorage.getItem('lurl_hasSeenIntro')) {
-      playNetflixBassDrop();
-      localStorage.setItem('lurl_hasSeenIntro', 'true');
-    }
+    // Play pleasant intro chime once on first platform entry
+    try {
+      if (!localStorage.getItem('lurl_hasSeenIntro')) {
+        playNetflixIntroSound();
+        localStorage.setItem('lurl_hasSeenIntro', 'true');
+      }
+    } catch {}
 
-    const emailCandidate = (userSession?.email || initialProfile.email || 'srao79614@gmail.com').trim().toLowerCase();
+    const emailCandidate = (userSession?.email || safeProfile.email || 'srao79614@gmail.com').trim().toLowerCase();
     const isGmailVip = Boolean(emailCandidate.endsWith('@gmail.com'));
 
     const updated: UserProfile = {
-      ...initialProfile,
+      ...(initialProfile || {}),
       email: emailCandidate,
       name: name.trim() || 'Executive Founder',
       age: Number(age) || 26,
+      profession: profession.trim() || 'Quantitative Trader',
       selectedCategory,
       avatarUrl,
       isVip: true,
-      role: isGmailVip ? 'VIP Executive Founder' : 'Executive Leader',
+      role: isGmailVip ? 'VIP Executive Founder' : profession.trim() || 'Executive Leader',
       hasEnteredWebsite: true,
       savedStage: 'application',
-    };
+    } as UserProfile;
 
     // Complete onboarding and immediately advance to the dashboard!
     setIsSaving(false);
@@ -103,31 +100,31 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
     if (onClose) {
       onClose();
     } else {
-      // Auto-submit current values to advance to dashboard
-      const emailCandidate = (userSession?.email || initialProfile.email || 'srao79614@gmail.com').trim().toLowerCase();
+      const emailCandidate = (userSession?.email || safeProfile.email || 'srao79614@gmail.com').trim().toLowerCase();
       onComplete({
-        ...initialProfile,
+        ...(initialProfile || {}),
         email: emailCandidate,
         name: name.trim() || 'Executive Founder',
         age: Number(age) || 26,
+        profession: profession.trim() || 'Quantitative Trader',
         selectedCategory,
         avatarUrl,
         isVip: true,
         hasEnteredWebsite: true,
         savedStage: 'application',
-      });
+      } as UserProfile);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-300">
-      <div className="relative w-full max-w-xl rounded-2xl bg-[#0b0e17] border border-[#d47a37]/50 shadow-[0_20px_70px_rgba(212,122,55,0.25)] p-6 sm:p-8 overflow-hidden text-left">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-300 overflow-y-auto">
+      <div className="relative w-full max-w-xl rounded-2xl bg-[#0b0e17] border border-[#d47a37]/50 shadow-[0_20px_70px_rgba(212,122,55,0.25)] p-6 sm:p-8 overflow-hidden text-left my-auto">
         {/* Close / Dismiss button */}
         <button
           type="button"
           onClick={handleDismiss}
           className="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#1a2233] transition-colors cursor-pointer z-20"
-          title="Continue to Dashboard"
+          title="Close Step 2 Setup"
         >
           <X className="w-5 h-5" />
         </button>
@@ -151,14 +148,14 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
           <h2 className="text-xl sm:text-2xl font-bold font-['Cinzel'] tracking-tight text-white mb-1">
             Configure Autonomous Profile
           </h2>
-          <p className="text-xs sm:text-sm text-[#9ca3af] leading-relaxed mb-6">
+          <p className="text-xs sm:text-sm text-[#9ca3af] leading-relaxed mb-5">
             Customize your executive identity and designate your core focus discipline to unlock the operational codex.
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Display Name & Age */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="sm:col-span-2">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Display Name, Age & Profession */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
                 <label className="block text-xs font-semibold text-gray-300 mb-1.5">
                   Display Name
                 </label>
@@ -168,7 +165,21 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g., Alex Vance"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#121724] border border-[#232c40] text-white text-sm focus:border-[#d47a37] focus:outline-none transition-colors"
+                  className="w-full px-3 py-2 rounded-xl bg-[#121724] border border-[#232c40] text-white text-sm focus:border-[#d47a37] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-300 mb-1.5">
+                  Profession / Role
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={profession}
+                  onChange={(e) => setProfession(e.target.value)}
+                  placeholder="Quantitative Trader"
+                  className="w-full px-3 py-2 rounded-xl bg-[#121724] border border-[#232c40] text-white text-sm focus:border-[#d47a37] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -183,7 +194,7 @@ export const Step2OnboardingModal: React.FC<Step2OnboardingModalProps> = ({
                   required
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#121724] border border-[#232c40] text-white text-sm focus:border-[#d47a37] focus:outline-none transition-colors font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#121724] border border-[#232c40] text-white text-sm focus:border-[#d47a37] focus:outline-none transition-colors font-mono"
                 />
               </div>
             </div>
